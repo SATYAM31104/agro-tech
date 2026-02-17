@@ -1,14 +1,32 @@
-
 {% extends 'layout.html' %} {% block body %}
+<style>
+  body {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("{{ url_for('static', filename='images/2.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+  }
 
+  .glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--glass-border);
+    margin-top: 100px;
+    margin-bottom: 100px;
+  }
+</style>
 
-<div class="container py-2 mx-auto my-50 h-10 " style="margin: 9rem;">
-  <div class="row">
-      <div class="col-sm py-2 py-md-3">
-          <div class="card card-body" style="justify-content: center; background-color:blanchedalmond">
-            <p class="text-center" style="color: black; font-size: 22px;">{{ prediction }}</p>
-          </div>
+<div class="container animate-fade-in">
+  <div class="row justify-content-center">
+    <div class="col-md-10 glass-card">
+      <div class="result-content">
+        {{ prediction }}
       </div>
+      <div class="text-center mt-5">
+        <a href="{{ url_for('disease_prediction') }}" class="button-style">Detect Another</a>
+      </div>
+    </div>
   </div>
-</div>
-{% endblock %}
+</div>{% endblock %}
